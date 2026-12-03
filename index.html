@@ -16,7 +16,6 @@ label{display:block;font-size:14px;margin-top:10px}label small{color:var(--sub)}
 .row{display:flex;align-items:center;gap:6px;margin-top:3px}
 input{flex:1;min-width:0;font-size:16px;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
 .u{font-size:13px;color:var(--sub);min-width:3.2em}
-button{font-size:14px;padding:9px 14px;border-radius:8px;border:1px solid var(--ac);background:transparent;color:var(--ac);cursor:pointer}
 .big{background:var(--hl);border-radius:12px;padding:12px 14px;margin-bottom:8px}.big span{display:block;font-size:13px;color:var(--sub)}.big b{font-size:28px;color:var(--ac)}
 .big2 b{font-size:22px}
 ul{padding-left:0;list-style:none;margin:0}li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:14px}
@@ -24,9 +23,8 @@ ul{padding-left:0;list-style:none;margin:0}li{display:flex;justify-content:space
 </style></head><body><main>
 <h1>節税シミュレーター<br><small class="s">令和8年分（2026年分）・会社員向け</small></h1>
 <p class="s">あなたの条件を入れると、控除を使った場合に年間いくら税金が減るかの目安が出ます。入力は端末の中だけで計算され、送信されません。</p>
-<button id="pre">記事のBさんの例を入れる</button>
 <div id="form"></div>
-<h2>結果</h2><div id="out"></div>
+<h2>結果</h2><div id="out"><p class="s">年収を入れると、結果が出ます。</p></div>
 <p class="s">※概算です。社会保険料・各種控除の細かい要件、住民税の均等割、一部の特例は反映していません。申告前に国税庁や会社の経理担当で確認してください。税務の個別判断はできません。</p>
 </main>
 <script id="core">
@@ -83,6 +81,6 @@ if(p.fur&&p.fur*W>f.lim+500)h+=`<div class="w">ふるさと納税の上限目安
 else h+=`<p class="s">ふるさと納税の上限目安：約${fm(f.lim)}（他の控除を反映）。返礼品の価値は含めていません。</p>`;
 o.innerHTML=h}
 document.addEventListener('input',go);
-$('pre').onclick=()=>{const s={y:500,so:75,sp:120,d3:1,eq:2,med:15,fur:4.5,hs:4300,ide:0};['y','so','sp','d1','d2','d3','d4','l1','l2','l3','eq','ide','med','oth','fur','hs'].forEach(k=>$(k).value=s[k]===undefined?'':s[k]);go()};
 go();
-</script></body></html>
+</script>
+</body></html>
